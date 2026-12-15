@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan Take-Home Pay Calculator 2026 | Salary, Resident Tax, Furusato Nozei, Pension Refund</title>
+<meta name="description" content="Free English calculator for employees in Japan. See your 2026 take-home pay by year and month, bonuses, iDeCo, first-year resident tax, furusato nozei limit and pension refund when leaving Japan.">
+<meta property="og:title" content="Japan Take-Home Pay Calculator 2026">
+<meta property="og:description" content="What's left of your salary in Japan, explained in plain English. Updated for the 2026 tax changes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://japan-money.github.io/">
+<link rel="canonical" href="https://japan-money.github.io/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why don't I pay resident tax in my first year in Japan?","acceptedAnswer":{"@type":"Answer","text":"Resident tax is charged on the previous year's income and billed by the city where you lived on January 1. If you had no Japanese income last year, there is nothing to charge yet. It usually starts in June of your second year."}},
+{"@type":"Question","name":"How does furusato nozei work?","acceptedAnswer":{"@type":"Answer","text":"You donate to Japanese municipalities, usually receive a gift, and get the donation minus 2,000 yen back as tax reductions, up to a limit based on your income."}},
+{"@type":"Question","name":"Can I get my pension contributions back when I leave Japan?","acceptedAnswer":{"@type":"Answer","text":"Non-Japanese residents who paid in for at least 6 months can claim a lump-sum withdrawal payment within 2 years of leaving. 20.42% is withheld as tax, which you can reclaim through a tax return filed by a tax representative."}},
+{"@type":"Question","name":"Do I need to file a tax return in Japan?","acceptedAnswer":{"@type":"Answer","text":"Usually not if you have one employer who does your year-end adjustment and your salary is 20 million yen or less. You need to file if you have side income over 200,000 yen, use furusato nozei with more than 5 municipalities, or claim deductions like medical expenses."}}
+]}
+</script>
+<style>
+:root{
+  --paper:#F3F5F7; --sheet:#FFFFFF; --ink:#1E2D44; --soft:#5B6B80; --line:#D6DDE5; --tint:#E8EEF6;
+  --indigo:#2C4A7A; --pension:#6E8BB8; --health:#9DB3D3; --tax:#B8862E; --resi:#D9B46A; --seal:#B33A2E;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#141B26; --sheet:#1C2532; --ink:#E6ECF4; --soft:#9AA8BA; --line:#2E3A4B; --tint:#233047;
+    --indigo:#8FB0E6; --pension:#5F7DAA; --health:#3F5A82; --tax:#C99A45; --resi:#8C6E33; --seal:#E0685B;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+main{max-width:600px;margin:0 auto;padding:28px 18px 60px}
+.serif,h1,h2.s{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+h1{font-weight:600;font-size:1.95rem;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+.lede{color:var(--soft);margin:0 0 24px;max-width:60ch}
+label{display:block;font-size:.9rem;font-weight:600;margin:0 0 6px}
+.field{margin-bottom:16px}
+input[type=text],input[type=number],select{width:100%;font:inherit;font-size:1.05rem;padding:11px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--sheet);color:var(--ink)}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.yen{position:relative}.yen span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.yen input{padding-left:28px}
+.check{display:flex;gap:10px;align-items:center;font-weight:400}
+.check input{width:20px;height:20px;accent-color:var(--indigo);flex:none}
+.hint{font-size:.82rem;color:var(--soft);margin-top:4px}
+.hide{display:none}
+details.box{border:1px solid var(--line);border-radius:6px;background:var(--sheet);padding:0 14px;margin-bottom:12px}
+details.box>summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:.95rem}
+details.box[open]>summary{border-bottom:1px solid var(--line);margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.grid3 label{font-weight:400;font-size:.82rem;min-height:2.4em}
+
+.slip{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:22px 20px;margin-top:28px;position:relative}
+.slip h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;font-size:1.05rem;margin:0 0 2px}
+.slip .sub{font-size:.82rem;color:var(--soft);margin:0 0 14px;padding-right:70px}
+.seal{position:absolute;top:18px;right:18px;width:58px;height:58px;border:2px solid var(--seal);border-radius:50%;
+  color:var(--seal);display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:.62rem;font-weight:700;line-height:1.1;transform:rotate(-12deg);opacity:.85}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.seg button{font:inherit;font-size:.88rem;padding:7px 16px;border:0;background:transparent;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--indigo);color:var(--sheet)}
+.net{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:2.5rem;font-weight:600;line-height:1}
+.netm{color:var(--soft);margin:6px 0 18px}
+.bar{display:flex;height:22px;border-radius:3px;overflow:hidden;margin-bottom:10px}
+.bar div{transition:flex-basis .35s ease}
+@media (prefers-reduced-motion:reduce){.bar div{transition:none}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--soft);margin-bottom:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.rows details{border-top:1px solid var(--line)}
+.rows summary{display:flex;justify-content:space-between;gap:12px;padding:9px 0;cursor:pointer;list-style:none}
+.rows summary::-webkit-details-marker{display:none}
+.rows summary .l::after{content:" ⓘ";color:var(--soft);font-size:.75rem}
+.rows summary .v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows .exp{font-size:.85rem;color:var(--soft);padding:0 0 10px}
+.rows .total{display:flex;justify-content:space-between;font-weight:700;border-top:2px solid var(--ink);padding:10px 0 0}
+.ja{color:var(--soft);font-size:.76rem;margin-left:6px}
+
+.callout{margin-top:16px;padding:14px 16px;background:var(--tint);border-radius:4px;font-size:.9rem}
+.callout b{font-variant-numeric:tabular-nums}
+
+.card{margin-top:22px;padding:18px 20px;border-left:4px solid var(--tax);background:var(--sheet)}
+.card.blue{border-left-color:var(--pension)}
+.card h2{font-size:1rem;margin:0 0 4px}
+.card .big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.7rem;font-weight:600}
+.card p{margin:6px 0 0;font-size:.88rem;color:var(--soft)}
+.card .field{margin:12px 0 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.fact{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:14px}
+.fact .k{font-size:.8rem;color:var(--soft)}
+.fact .n{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.3rem;font-weight:600;margin-top:2px}
+.share{margin-top:18px;font:inherit;font-size:.9rem;padding:10px 14px;border:1px solid var(--indigo);color:var(--indigo);background:transparent;border-radius:6px;cursor:pointer}
+
+.faq{margin-top:40px}
+.faq h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;font-size:1.35rem;margin:0 0 12px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;padding:10px 0;font-weight:600}
+.faq p{margin:0 0 12px;color:var(--soft);font-size:.93rem}
+.notes{margin-top:28px;font-size:.82rem;color:var(--soft)}
+.notes h3{font-size:.9rem;color:var(--ink);margin:0 0 6px}
+.notes ul{padding-left:18px;margin:0}
+.notes li{margin-bottom:5px}
+footer{margin-top:28px;font-size:.78rem;color:var(--soft)}
+@media (max-width:420px){.facts{grid-template-columns:1fr}.net{font-size:2.2rem}}
+nav.top{max-width:600px;margin:0 auto;padding:16px 18px 0;display:flex;gap:18px;align-items:baseline;font-size:.92rem}nav.top a{color:var(--soft);text-decoration:none}nav.top .brand{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;color:var(--ink);font-size:1.05rem;margin-right:auto}.glist a{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--indigo);text-decoration:none;font-weight:600}footer a{color:var(--soft);margin-right:14px}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="/">Japan Money</a><a href="/" aria-current="page">Calculator</a><a href="/guides.html">Guides</a><a href="/about.html">About</a></nav>
+<main>
+  <h1>What's left of your salary in Japan</h1>
+  <p class="lede">See your 2026 take-home pay by year and by month, where every yen goes, and the money most foreign residents leave on the table.</p>
+
+  <div class="field">
+    <label for="gross">Annual salary before tax (including bonuses)</label>
+    <div class="yen"><span>¥</span><input id="gross" type="text" inputmode="numeric" value="5,000,000" autocomplete="off"></div>
+  </div>
+
+  <div class="field">
+    <label for="bonus">Of which bonuses</label>
+    <div class="yen"><span>¥</span><input id="bonus" type="text" inputmode="numeric" value="0" autocomplete="off"></div>
+    <div class="hint">Leave at 0 if you don't get bonuses. Bonuses are taxed a little differently from monthly pay.</div>
+  </div>
+
+  <div class="field">
+    <label for="pref">Prefecture of your workplace</label>
+    <select id="pref"></select>
+    <div id="customWrap" class="hide" style="margin-top:8px">
+      <input id="custom" type="number" step="0.01" value="9.90" aria-label="Health insurance rate in percent">
+      <div class="hint">Total health insurance rate in % (you and your employer combined), as shown by your health insurance association.</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="check"><input id="care" type="checkbox"> I'm between 40 and 64 years old</label>
+  </div>
+  <div class="field">
+    <label class="check"><input id="first" type="checkbox"> I started living in Japan in 2026</label>
+  </div>
+
+  <details class="box" id="familyBox">
+    <summary>Spouse and dependents</summary>
+    <div class="field">
+      <label class="check"><input id="hasSpouse" type="checkbox"> I'm married</label>
+      <div id="spouseWrap" class="hide">
+        <label for="spouseSal" style="margin-top:10px">Your spouse's annual salary</label>
+        <div class="yen"><span>¥</span><input id="spouseSal" type="text" inputmode="numeric" value="0" autocomplete="off"></div>
+        <label class="check" style="margin-top:10px"><input id="spouseOld" type="checkbox"> My spouse is 70 or older</label>
+        <div class="hint">You get a deduction if your spouse earns up to about ¥2,010,000 in salary.</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>People you support (each earning up to ¥1,360,000 in salary)</label>
+      <div class="grid3">
+        <div><label for="depGen">Age 16–18 or 23–69</label><input id="depGen" type="number" min="0" max="9" value="0"></div>
+        <div><label for="depSpec">Age 19–22</label><input id="depSpec" type="number" min="0" max="9" value="0"></div>
+        <div><label for="depOld">Age 70+</label><input id="depOld" type="number" min="0" max="9" value="0"></div>
+      </div>
+      <div class="hint">Children under 16 don't reduce income tax; families get the child allowance instead.</div>
+    </div>
+  </details>
+
+  <details class="box">
+    <summary>iDeCo (private pension)</summary>
+    <div class="field">
+      <label for="ideco">Your monthly iDeCo contribution</label>
+      <div class="yen"><span>¥</span><input id="ideco" type="text" inputmode="numeric" value="0" autocomplete="off"></div>
+      <div class="hint">The full amount is deducted from your income for both taxes. Your limit depends on your company's pension plan.</div>
+    </div>
+  </details>
+
+  <section class="slip" aria-live="polite">
+    <div class="seal" aria-hidden="true">2026<br>EST.</div>
+    <h2>Your take-home pay</h2>
+    <p class="sub" id="who">Per year</p>
+    <div class="seg" role="group" aria-label="Period">
+      <button type="button" id="vYear" aria-pressed="true">Per year</button>
+      <button type="button" id="vMonth" aria-pressed="false">Per month</button>
+    </div>
+    <div class="net" id="net">—</div>
+    <div class="netm" id="netm"></div>
+    <div class="bar" id="bar" role="img" aria-label="Breakdown of your salary"></div>
+    <div class="legend" id="legend"></div>
+    <div class="rows" id="rows"></div>
+    <div class="callout hide" id="firstNote"></div>
+  </section>
+
+  <div class="facts">
+    <div class="fact"><div class="k">You keep of your next ¥1,000,000 raise</div><div class="n" id="raise">—</div></div>
+    <div class="fact"><div class="k">What you cost your employer in total</div><div class="n" id="employer">—</div></div>
+  </div>
+
+  <section class="card">
+    <h2>Your furusato nozei limit</h2>
+    <div class="big" id="furu">—</div>
+    <p>Donate up to this amount in 2026 and you pay only ¥2,000 yourself; the rest comes back as tax reductions and you keep the gifts. Stay a little under the limit to be safe.</p>
+  </section>
+
+  <section class="card blue">
+    <h2>Pension refund if you leave Japan</h2>
+    <div class="field">
+      <label for="months">Months you'll have worked in Japan when you leave</label>
+      <input id="months" type="number" min="0" max="600" value="36">
+    </div>
+    <div class="big" id="refund" style="margin-top:12px">—</div>
+    <p id="refundNote"></p>
+  </section>
+
+  <button class="share" id="share" type="button">Copy link to these results</button>
+
+  <section class="faq">
+    <h2>Questions foreign residents ask</h2>
+    <details><summary>Why don't I pay resident tax in my first year?</summary>
+      <p>Resident tax is charged on last year's income by the city you lived in on January 1. If you had no Japanese income last year, there's nothing to charge yet. It usually starts in June of your second year, and many people are surprised when their paycheck suddenly drops. The calculator shows you how much to expect.</p></details>
+    <details><summary>Why is my June paycheck different?</summary>
+      <p>Each June the new resident tax year starts, so the monthly deduction changes. Health insurance and pension are also recalculated from September based on what you earned in April to June, so overtime in those months can raise your deductions for a whole year.</p></details>
+    <details><summary>How does furusato nozei actually work?</summary>
+      <p>You donate to towns anywhere in Japan through a furusato nozei website, usually get a local product as a thank-you gift, and get the donation minus ¥2,000 back as lower income tax and resident tax. If you donate to 5 or fewer towns and don't file a tax return, ask each town for the "one-stop" form so you don't need to file.</p></details>
+    <details><summary>Can I really get my pension back when I leave?</summary>
+      <p>Yes, if you're not a Japanese citizen, paid in for at least 6 months, and leave Japan. You claim the lump-sum withdrawal payment within 2 years of moving out. 20.42% is withheld as tax, and you can get that back by appointing a tax representative in Japan to file a return for you. If your country has a social security agreement with Japan, it may be better to keep your Japanese pension record instead, so check before claiming.</p></details>
+    <details><summary>Do I need to file a tax return?</summary>
+      <p>Usually not, if one employer does your year-end adjustment and your salary is ¥20 million or less. You do need to file if you have side income over ¥200,000, use furusato nozei with more than 5 towns, or want to claim deductions like large medical bills.</p></details>
+    <details><summary>Is my employer taking too much?</summary>
+      <p>Compare your payslip with the monthly view above. Small differences are normal because companies use pay grades and official withholding tables. A big gap in income tax often means your dependents form (fuyō kōjo shinkokusho) wasn't submitted, which puts you on a higher withholding rate.</p></details>
+  </section>
+
+  <section class="faq"><h2>Guides</h2><div class="glist"><a href="/first-year-resident-tax.html">Resident tax in your first and second year in Japan</a><a href="/furusato-nozei-guide.html">Furusato nozei for foreigners: a plain-English guide</a><a href="/pension-refund-guide.html">Getting your pension back when you leave Japan</a><a href="/japanese-payslip-explained.html">How to read a Japanese payslip</a><a href="/year-end-adjustment-2026.html">Year-end adjustment 2026: why your December pay may be bigger</a></div></section>
+
+  <div class="notes">
+    <h3>How this is calculated</h3>
+    <ul>
+      <li>2026 rules: employment income deduction of at least ¥740,000, income tax basic deduction up to ¥1,040,000, resident tax basic deduction of ¥430,000.</li>
+      <li>Social insurance: Kyokai Kenpo health insurance by prefecture (from March 2026), child and childcare support levy 0.23%, employees' pension 18.3%, employment insurance 0.5% employee share, split 50/50 with your employer. Bonuses are assumed to be paid twice a year.</li>
+      <li>Monthly pay is spread evenly. Real payslips use pay grades and withholding tables, so expect differences of a few percent.</li>
+      <li>Resident tax shown is based on 2026 income and is paid from June 2027 to May 2028, with a ¥5,000 per-capita levy that can vary by city.</li>
+      <li>Pension refund uses the current 5-year cap. A law passed in 2025 will raise it to 8 years from a date not yet set.</li>
+      <li>Not included: company health insurance unions, side income, life insurance and medical deductions, disability and single-parent deductions.</li>
+      <li>This is an estimate, not tax advice. Check with your city office or a tax accountant before making decisions.</li>
+    </ul>
+  </div>
+  <footer><p><a href="/guides.html">Guides</a><a href="/about.html">About &amp; contact</a><a href="/privacy.html">Privacy policy</a></p>Rates last checked December 2026. Sources: National Tax Agency, Kyokai Kenpo, Ministry of Health, Labour and Welfare, Japan Pension Service.</footer>
+</main>
+
+<script>
+const PREFS = [
+  ["Tokyo",9.85],["Kanagawa",9.92],["Osaka",10.13],["Aichi",9.93],["Saitama",9.67],["Chiba",9.73],
+  ["Hyogo",10.12],["Kyoto",9.89],["Fukuoka",10.11],["Hokkaido",10.28],["Hiroshima",9.78],["Shizuoka",9.61],
+  ["Aomori",9.85],["Iwate",9.51],["Miyagi",10.10],["Akita",10.01],["Yamagata",9.75],["Fukushima",9.50],
+  ["Ibaraki",9.52],["Tochigi",9.82],["Gunma",9.68],["Niigata",9.21],["Toyama",9.59],["Ishikawa",9.70],
+  ["Fukui",9.71],["Yamanashi",9.55],["Nagano",9.63],["Gifu",9.80],["Mie",9.77],["Shiga",9.88],
+  ["Nara",9.91],["Wakayama",10.06],["Tottori",9.86],["Shimane",9.94],["Okayama",10.05],["Yamaguchi",10.15],
+  ["Tokushima",10.24],["Kagawa",10.02],["Ehime",9.98],["Kochi",10.05],["Saga",10.55],["Nagasaki",10.06],
+  ["Kumamoto",10.08],["Oita",10.08],["Miyazaki",9.77],["Kagoshima",10.13],["Okinawa",9.44]
+];
+const $ = id => document.getElementById(id);
+const sel = $('pref');
+PREFS.forEach(([n,r],i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${n} (${r.toFixed(2)}%)`;sel.appendChild(o)});
+const oth=document.createElement('option');oth.value='custom';oth.textContent='Other / my own rate';sel.appendChild(oth);
+
+const CARE=1.62, CHILD=0.23, PENSION=18.3, EI=0.5, EI_ER=0.85;
+const yen = n => (n<0?'−':'') + '¥' + Math.round(Math.abs(n)).toLocaleString('en-US');
+const num = el => Math.max(0, Number(String(el.value).replace(/[^0-9]/g,''))||0);
+let view='year';
+
+function empDeduction(g){
+  if(g<=2200000) return Math.min(g,740000);
+  if(g<=3600000) return g*0.3+80000;
+  if(g<=6600000) return g*0.2+440000;
+  if(g<=8500000) return g*0.1+1100000;
+  return 1950000;
+}
+function basicIT(inc){
+  if(inc<=4890000) return 1040000; if(inc<=6550000) return 670000; if(inc<=23500000) return 620000;
+  if(inc<=24000000) return 480000; if(inc<=24500000) return 320000; if(inc<=25000000) return 160000; return 0;
+}
+function basicRT(inc){ if(inc<=24000000) return 430000; if(inc<=24500000) return 290000; if(inc<=25000000) return 150000; return 0; }
+function spouseDed(inc, sInc, old){
+  const band = inc<=9000000?0 : inc<=9500000?1 : inc<=10000000?2 : -1;
+  if(band<0) return [0,0];
+  if(sInc<=620000){
+    const it = old? [480000,320000,160000] : [380000,260000,130000];
+    const rt = old? [380000,260000,130000] : [330000,220000,110000];
+    return [it[band], rt[band]];
+  }
+  const lims=[950000,1000000,1050000,1100000,1150000,1200000,1250000,1300000,1330000];
+  const it0=[380000,360000,310000,260000,210000,160000,110000,60000,30000];
+  const rt0=[330000,330000,310000,260000,210000,160000,110000,60000,30000];
+  const scale=[1,2/3,1/3];
+  for(let i=0;i<lims.length;i++) if(sInc<=lims[i]){
+    const r = v => band===0? v : Math.ceil(v*scale[band]/10000)*10000;
+    return [r(it0[i]), r(rt0[i])];
+  }
+  return [0,0];
+}
+const BR=[[1950000,.05,0],[3300000,.10,97500],[6950000,.20,427500],[9000000,.23,636000],[18000000,.33,1536000],[40000000,.40,2796000],[Infinity,.45,4796000]];
+function incomeTax(t){ for(const [lim,r,d] of BR){ if(t<=lim) return {tax:Math.max(t*r-d,0), rate:t>0?r:0}; } }
+
+function readState(){
+  return {
+    g:num($('gross')), b:Math.min(num($('bonus')),num($('gross'))),
+    hr: sel.value==='custom' ? Number($('custom').value)||0 : PREFS[Number(sel.value)][1],
+    care:$('care').checked, first:$('first').checked,
+    married:$('hasSpouse').checked, ss:num($('spouseSal')), sOld:$('spouseOld').checked,
+    dGen:Math.min(num($('depGen')),9), dSpec:Math.min(num($('depSpec')),9), dOld:Math.min(num($('depOld')),9),
+    ideco:num($('ideco'))*12, months:Math.min(num($('months')),600)
+  };
+}
+
+function compute(s){
+  const g=s.g, b=s.b, base=g-b, m=base/12;
+  const hRate=s.hr+(s.care?CARE:0);
+  // Monthly pay (standard remuneration approximated by actual pay, with caps)
+  const hBaseM=Math.min(m,1390000), pBaseM=Math.min(Math.max(m,88000),650000);
+  // Bonuses: two payments, pension cap 1.5M each, health cap 5.73M per year
+  const hBaseB=Math.min(b,5730000), pBaseB=Math.min(b/2,1500000)*2;
+  const on = g>0;
+  const health = on? (12*hBaseM+hBaseB)*hRate/200 : 0;
+  const child  = on? (12*hBaseM+hBaseB)*CHILD/200 : 0;
+  const pension= on? (12*pBaseM+pBaseB)*PENSION/200 : 0;
+  const ei = g*EI/100;
+  const si = health+child+pension+ei;
+
+  const inc = Math.max(g-empDeduction(g),0);
+  let spIT=0, spRT=0, spDiff=0;
+  if(s.married){
+    const sInc=Math.max(s.ss-empDeduction(s.ss),0);
+    [spIT,spRT]=spouseDed(inc,sInc,s.sOld);
+    if(sInc<=620000 && spRT>0) spDiff=s.sOld?100000:50000;
+    else if(sInc<=500000) spDiff=50000; else if(sInc<=550000) spDiff=30000;
+  }
+  const depIT=s.dGen*380000+s.dSpec*630000+s.dOld*480000;
+  const depRT=s.dGen*330000+s.dSpec*450000+s.dOld*380000;
+  const depDiff=s.dGen*50000+s.dSpec*180000+s.dOld*100000;
+  const ideco=Math.min(s.ideco, Math.max(inc-si,0));
+
+  const tIT=Math.max(Math.floor((inc-si-ideco-basicIT(inc)-spIT-depIT)/1000)*1000,0);
+  const it=incomeTax(tIT);
+  const itTotal=Math.floor(it.tax*1.021/100)*100;
+
+  const tRT=Math.max(Math.floor((inc-si-ideco-basicRT(inc)-spRT-depRT)/1000)*1000,0);
+  const household=1+(spRT>0?1:0)+s.dGen+s.dSpec+s.dOld;
+  const exemptLimit=household>1 ? 350000*household+100000+320000 : 450000;
+  let rtIncome=0, rtFlat=0;
+  if(inc>exemptLimit){
+    const diff=50000+spDiff+depDiff;
+    let adj=0;
+    if(inc<=25000000 && tRT>0) adj = tRT<=2000000 ? 0.05*Math.min(diff,tRT) : Math.max(0.05*(diff-(tRT-2000000)),2500);
+    rtIncome=Math.max(Math.floor((tRT*0.10-adj)/100)*100,0);
+    rtFlat=5000;
+  }
+  const rt=rtIncome+rtFlat;
+  const net=g-si-ideco-itTotal-rt;
+  const furu = rtIncome>0 ? Math.floor(rtIncome*0.2/(0.9-it.rate*1.021))+2000 : 0;
+
+  // Regular month (no bonus)
+  const mHealth=on? hBaseM*hRate/200:0, mChild=on? hBaseM*CHILD/200:0, mPension=on? pBaseM*PENSION/200:0, mEI=m*EI/100;
+  const mIT = g? itTotal*(base/g)/12 : 0;
+  const mRT = rt/12;
+
+  const employerExtra = health+child+pension + g*EI_ER/100;
+  return {g,b,m,health,child,pension,ei,si,ideco,itTotal,rt,rtIncome,net,furu,rate:it.rate,
+    mHealth,mChild,mPension,mEI,mIT,mRT,employerExtra,pBaseM,pBaseB};
+}
+
+const EXPLAIN={
+  gross:"Everything your employer pays you before deductions, including bonuses.",
+  health:"Covers 70% of your medical bills in Japan. You and your employer each pay half. If you're 40–64, long-term care insurance is added.",
+  child:"A new levy that started in April 2026 to fund child and childcare support. It's collected together with health insurance.",
+  pension:"Japan's public pension. You and your employer each pay 9.15% of your pay. If you leave Japan, you can claim part of it back (see below).",
+  ei:"Unemployment insurance. If you lose your job, it pays benefits while you look for work.",
+  ideco:"Money you put into your private pension. It's not lost: it's yours, invested, and you get it back from age 60.",
+  it:"National tax, withheld from each paycheck and settled in the year-end adjustment in December. Includes the 2.1% reconstruction surtax.",
+  rt:"Prefecture and city tax: about 10% of your taxable income plus a small flat levy. It's charged on last year's income and deducted from June to May."
+};
+
+function render(){
+  const s=readState();
+  $('customWrap').classList.toggle('hide', sel.value!=='custom');
+  $('spouseWrap').classList.toggle('hide', !s.married);
+  const r=compute(s);
+  const mon = view==='month';
+
+  const fam=[]; if(s.married) fam.push('spouse'); const nd=s.dGen+s.dSpec+s.dOld; if(nd) fam.push(nd+(nd>1?' dependents':' dependent'));
+  $('who').textContent=(mon?'A regular month without bonus, ':'For the year 2026, ')+(fam.length?'with '+fam.join(' and '):'single with no dependents');
+
+  let rows, net, gross;
+  if(mon){
+    const mIdeco=r.ideco/12;
+    net=r.m-r.mHealth-r.mChild-r.mPension-r.mEI-mIdeco-r.mIT-r.mRT; gross=r.m;
+    rows=[["gross","Monthly salary","額面",r.m],["health","Health insurance"+(s.care?" + care":""),"健康保険",-r.mHealth],["child","Child support levy","子ども・子育て支援金",-r.mChild],
+      ["pension","Employees' pension","厚生年金",-r.mPension],["ei","Employment insurance","雇用保険",-r.mEI],["ideco","iDeCo","iDeCo",-mIdeco],
+      ["it","Income tax (approx.)","所得税",-r.mIT],["rt","Resident tax","住民税",-r.mRT]];
+    $('netm').textContent = r.m? (r.b? `Bonus months come on top of this.` : `About ${yen(r.net)} over the year`) : '';
+  } else {
+    net=r.net; gross=r.g;
+    rows=[["gross","Gross salary","額面",r.g],["health","Health insurance"+(s.care?" + care":""),"健康保険",-r.health],["child","Child support levy","子ども・子育て支援金",-r.child],
+      ["pension","Employees' pension","厚生年金",-r.pension],["ei","Employment insurance","雇用保険",-r.ei],["ideco","iDeCo","iDeCo",-r.ideco],
+      ["it","Income tax","所得税",-r.itTotal],["rt","Resident tax","住民税",-r.rt]];
+    $('netm').textContent = r.g? `About ${yen(r.net/12)} a month on average · ${(r.net/r.g*100).toFixed(1)}% of your salary` : '';
+  }
+  rows=rows.filter(x=>x[0]!=='ideco'||x[3]!==0);
+  $('net').textContent=yen(net);
+  $('rows').innerHTML = rows.map(x=>`<details><summary><span class="l">${x[1]}<span class="ja">${x[2]}</span></span><span class="v">${yen(x[3])}</span></summary><div class="exp">${EXPLAIN[x[0]]}</div></details>`).join('')
+    + `<div class="total"><span>Take-home pay<span class="ja">手取り</span></span><span>${yen(net)}</span></div>`;
+
+  const sc = mon? 1/12 : 1;
+  const parts=[["Take-home",net,'var(--indigo)'],["Pension"+(r.ideco?" & iDeCo":""),(r.pension+r.ideco)*(mon?r.mPension/(r.pension||1):1),'var(--pension)'],
+    ["Health & other",mon?(r.mHealth+r.mChild+r.mEI):(r.health+r.child+r.ei),'var(--health)'],["Income tax",mon?r.mIT:r.itTotal,'var(--tax)'],["Resident tax",mon?r.mRT:r.rt,'var(--resi)']];
+  if(mon) parts[1][1]=r.mPension+r.ideco/12;
+  $('bar').innerHTML = gross? parts.map(p=>`<div style="flex-basis:${Math.max(p[1],0)/gross*100}%;background:${p[2]}"></div>`).join('') : '';
+  $('legend').innerHTML = parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]}</span>`).join('');
+
+  const fn=$('firstNote');
+  if(s.first && r.rt>0){
+    fn.classList.remove('hide');
+    fn.innerHTML=`Because you started living in Japan in 2026, you pay <b>no resident tax this year</b>, so your real 2026 take-home is about <b>${yen(r.net+r.rt)}</b>. From June 2027, about <b>${yen(r.rt/12)}</b> a month will be deducted. Plan for it now.`;
+  } else fn.classList.add('hide');
+
+  const up=compute({...s,g:s.g+1000000});
+  $('raise').textContent = s.g? `${yen(up.net-r.net)} (${Math.round((up.net-r.net)/10000)}%)` : '—';
+  $('employer').textContent = s.g? yen(r.g+r.employerExtra) : '—';
+
+  $('furu').textContent = r.furu>=3000 ? yen(Math.floor(r.furu/1000)*1000) : 'Not worth it at this income';
+
+  // Pension lump-sum withdrawal (cap 60 months, steps of 6)
+  const mo=s.months;
+  if(!s.g || mo<6){ $('refund').textContent='—'; $('refundNote').textContent='You need at least 6 months of pension payments to claim.'; }
+  else{
+    const n=Math.min(Math.floor(mo/6)*6,60);
+    const avg=(12*r.pBaseM+r.pBaseB)/12;
+    const gross_=avg*PENSION/100/2*n;
+    $('refund').textContent=yen(gross_);
+    $('refundNote').innerHTML=`About ${yen(gross_*0.7958)} reaches your bank first, after 20.42% tax withholding. The remaining ${yen(gross_*0.2042)} can be reclaimed through a tax return filed by a tax representative in Japan.`+(mo>60?' Only the first 5 years count under the current rules.':'');
+  }
+  saveURL(s);
+}
+
+// URL sharing
+const keys={g:'gross',b:'bonus',ss:'spouseSal',i:'ideco',mo:'months',dg:'depGen',ds:'depSpec',do:'depOld',cr:'custom'};
+const checks={c:'care',f:'first',m:'hasSpouse',so:'spouseOld'};
+function saveURL(){
+  const p=new URLSearchParams();
+  for(const [k,id] of Object.entries(keys)){ const v=$(id).value.replace(/[^0-9.]/g,''); if(v && v!=='0') p.set(k,v); }
+  for(const [k,id] of Object.entries(checks)) if($(id).checked) p.set(k,'1');
+  if(sel.value!=='0') p.set('p',sel.value);
+  try{ history.replaceState(null,'','?'+p.toString()); }catch(e){}
+}
+function loadURL(){
+  const p=new URLSearchParams(location.search);
+  for(const [k,id] of Object.entries(keys)) if(p.has(k)){ const v=p.get(k); $(id).value = ($(id).type==='text')? Number(v).toLocaleString('en-US') : v; }
+  for(const [k,id] of Object.entries(checks)) $(id).checked=p.get(k)==='1';
+  if(p.has('p')) sel.value=p.get('p');
+  if($('hasSpouse').checked || +$('depGen').value || +$('depSpec').value || +$('depOld').value) $('familyBox').open=true;
+}
+
+function money(el){ el.addEventListener('input',()=>{ const d=el.value.replace(/[^0-9]/g,''); el.value=d?Number(d).toLocaleString('en-US'):''; render(); }); }
+['gross','bonus','spouseSal','ideco'].forEach(id=>money($(id)));
+['pref','care','first','custom','hasSpouse','spouseOld','depGen','depSpec','depOld','months'].forEach(id=>$(id).addEventListener('input',render));
+$('vYear').onclick=()=>{view='year';$('vYear').setAttribute('aria-pressed','true');$('vMonth').setAttribute('aria-pressed','false');render();};
+$('vMonth').onclick=()=>{view='month';$('vMonth').setAttribute('aria-pressed','true');$('vYear').setAttribute('aria-pressed','false');render();};
+$('share').onclick=async()=>{
+  try{ await navigator.clipboard.writeText(location.href); $('share').textContent='Link copied'; }
+  catch(e){ $('share').textContent='Copy the address bar to share'; }
+  setTimeout(()=>{$('share').textContent='Copy link to these results';},2000);
+};
+loadURL(); render();
+</script>
+</body>
+</html>
